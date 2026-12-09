@@ -29,7 +29,8 @@ function allumerCommande(event)  {
 console.log("clickéé")
 const elementCliquer = event.currentTarget;
 
-elementCliquer.style.backgroundColor = "red";
+//elementCliquer.style.backgroundColor = "red";
+elementCliquer.classList.toggle("allume");
 }
 
 commandes.forEach((commande) => {
@@ -38,7 +39,70 @@ commande.addEventListener("click", allumerCommande);
 
 // Exercice 4 — Allumer uniquement la navigation.
 
+const boutton = document.querySelector("#liaison")
+console.log("boutton")
+
+
+function allumerLiaison() {
+console.log("clické");
+
+const bouttonList = document.querySelectorAll(".liaison-sol")
+console.log(bouttonList)
+
+//boucle for
+bouttonList.forEach((boutton) => {
+console.log(boutton);
+//toggle ajoute une class (class allumer)
+boutton.classList.toggle("allume");
+});
+}
+boutton.addEventListener("click", allumerLiaison)
+
+//tout activer
+
+const bouttonCommande = document.querySelector("#navigation")
+console.log("boutton")
+
+
+function allumerCommande() {
+console.log("tu a clické");
+
+const commandeList = document.querySelectorAll(".commande")
+console.log(commandeList)
+
+//boucle for
+commandeList.forEach((bouttonCommande) => {
+console.log(bouttonCommande);
+//toggle ajoute une class (class allumer)
+bouttonCommande.classList.toggle("allume");
+});
+}
+bouttonCommande.addEventListener("click", allumerCommande)
+
 // Exercice 5 — Allumer uniquement la propulsion.
+
+const allumerPropulsion = document.querySelector("#propulsion")
+console.log(allumerPropulsion);
+
+function demarrerPropulsion() {
+   console.log("ca va le propulser")
+
+   const buttonList = document.querySelectorAll(".commande");
+   console.log(buttonList)
+
+   buttonList.forEach((boutton) => {
+      const label = boutton.getAttribute("aria-label");
+
+      if (label == "Réservoir" || label == "Moteur" || label == "Pompes") {
+         boutton.classList.toggle("allume");
+      }
+   });
+
+
+}
+
+allumerPropulsion.addEventListener("click", demarrerPropulsion)
+
 
 // Exercice 6 — Déclencher le décollage.
 
